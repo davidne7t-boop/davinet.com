@@ -1,0 +1,98 @@
+<%- include("partials/header") %>
+
+<div class="d-flex
+justify-content-between
+align-items-center
+mb-4">
+
+  <h2 class="fw-bold m-0">
+    🚀 Planes DavidNet
+  </h2>
+
+  <a
+    href="/nuevo-plan"
+    class="btn btn-primary"
+  >
+    ➕ Nuevo Plan
+  </a>
+
+</div>
+
+<div class="row g-4">
+
+  <% planes.forEach(plan => { %>
+
+    <div class="col-md-4">
+
+      <div class="card shadow border-0 h-100 rounded-4">
+
+        <div class="card-body text-center">
+
+          <div class="fs-1 mb-3">
+            📶
+          </div>
+
+          <h3 class="fw-bold text-primary">
+            <%= plan.nombre %>
+          </h3>
+
+          <h5 class="text-dark mb-3">
+            <%= plan.velocidad %>
+          </h5>
+
+          <h2 class="fw-bold text-success">
+
+            $<%= Number(plan.precio).toLocaleString() %>
+
+          </h2>
+
+          <p class="text-muted mt-3">
+
+            <%= plan.descripcion %>
+
+          </p>
+          
+            <div class="mt-4 d-flex gap-2">
+
+                <!-- EDITAR -->
+
+                <a
+                    href="/editar-plan/<%= plan.id %>"
+                    class="btn btn-warning"
+                >
+                    ✏️ Editar
+                </a>
+
+                <!-- ELIMINAR -->
+
+                <form
+                    action="/eliminar-plan/<%= plan.id %>"
+                    method="POST"
+                    onsubmit="
+                    return confirm(
+                        '¿Eliminar este plan?'
+                    )
+                    "
+                >
+
+                    <button
+                    type="submit"
+                    class="btn btn-danger"
+                    >
+                    🗑 Eliminar
+                    </button>
+
+                </form>
+
+                </div>
+        </div>
+
+      </div>
+
+    </div>
+
+  <% }) %>
+
+</div>
+
+<%- include("partials/footer") %>

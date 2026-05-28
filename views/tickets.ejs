@@ -1,0 +1,103 @@
+<%- include("partials/header") %>
+
+<h2 class="mb-4">
+🎫 Tickets Soporte
+</h2>
+
+<table class="table table-bordered table-striped">
+
+  <thead class="table-dark">
+
+    <tr>
+      <th>ID</th>
+      <th>Nombre</th>
+      <th>Teléfono</th>
+      <th>Problema</th>
+      <th>Estado</th>
+      <th>WhatsApp</th>
+      <th>Acciones</th>
+    </tr>
+
+  </thead>
+
+  <tbody>
+
+    <% tickets.forEach(ticket => { %>
+
+      <tr>
+
+        <td>
+          <%= ticket.id %>
+        </td>
+
+        <td>
+          <%= ticket.nombre %>
+        </td>
+
+        <td>
+          <%= ticket.telefono %>
+        </td>
+
+        <td>
+          <%= ticket.problema %>
+        </td>
+
+
+        <td>
+
+  <% if(ticket.estado === "Pendiente") { %>
+
+    <span class="badge bg-danger">
+      Pendiente
+    </span>
+
+  <% } %>
+
+  <% if(ticket.estado === "En proceso") { %>
+
+    <span class="badge bg-warning text-dark">
+      En proceso
+    </span>
+
+  <% } %>
+
+  <% if(ticket.estado === "Resuelto") { %>
+
+    <span class="badge bg-success">
+      Resuelto
+    </span>
+
+  <% } %>
+
+</td>
+
+        <td>
+          <%= ticket.whatsapp %>
+        </td>
+        <td>
+
+  <a
+    href="/ticket-proceso/<%= ticket.id %>"
+    class="btn btn-warning btn-sm"
+  >
+    Proceso
+  </a>
+
+  <a
+    href="/ticket-resuelto/<%= ticket.id %>"
+    class="btn btn-success btn-sm"
+  >
+    Resolver
+  </a>
+
+</td>
+
+      </tr>
+
+    <% }) %>
+
+  </tbody>
+
+</table>
+
+<%- include("partials/footer") %>

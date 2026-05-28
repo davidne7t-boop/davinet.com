@@ -1,0 +1,103 @@
+<%- include("partials/header") %>
+
+<h2 class="mb-4">
+📶 Cambios WiFi
+</h2>
+
+<table class="table table-bordered table-striped">
+
+  <thead class="table-dark">
+
+    <tr>
+      <th>ID</th>
+      <th>Nombre</th>
+      <th>Contrato</th>
+      <th>Nueva Password</th>
+      <th>WhatsApp</th>
+      <th>Estado</th>
+      <th>Acciones</th>
+    </tr>
+
+  </thead>
+
+  <tbody>
+
+    <% wifi.forEach(item => { %>
+
+      <tr>
+
+        <td>
+          <%= item.id %>
+        </td>
+
+        <td>
+          <%= item.nombre %>
+        </td>
+
+        <td>
+          <%= item.contrato %>
+        </td>
+
+        <td>
+          <%= item.nueva_password %>
+        </td>
+
+        <td>
+          <%= item.whatsapp %>
+        </td>
+
+        <td>
+
+          <% if(item.estado === "Pendiente") { %>
+
+            <span class="badge bg-warning text-dark">
+              Pendiente
+            </span>
+
+          <% } %>
+
+          <% if(item.estado === "En proceso") { %>
+
+            <span class="badge bg-primary">
+              En proceso
+            </span>
+
+          <% } %>
+
+          <% if(item.estado === "Resuelto") { %>
+
+            <span class="badge bg-success">
+              Resuelto
+            </span>
+
+          <% } %>
+
+        </td>
+
+        <td>
+
+          <a
+            href="/wifi/proceso/<%= item.id %>"
+            class="btn btn-primary btn-sm"
+          >
+            En proceso
+          </a>
+
+          <a
+            href="/wifi/resuelto/<%= item.id %>"
+            class="btn btn-success btn-sm"
+          >
+            Resuelto
+          </a>
+
+        </td>
+
+      </tr>
+
+    <% }) %>
+
+  </tbody>
+
+</table>
+
+<%- include("partials/footer") %>

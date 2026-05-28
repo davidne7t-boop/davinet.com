@@ -1,0 +1,439 @@
+<%- include("partials/header") %>
+
+<div class="card border-0 shadow-sm mb-4">
+
+  <div class="card-body">
+
+  
+    <div class="row align-items-center">
+
+      <div class="col-md-6">
+
+        <h2 class="fw-bold mb-1">
+          👥 Clientes DavidNet
+        </h2>
+
+        <p class="text-muted mb-0">
+          Gestión completa de clientes ISP
+        </p>
+
+      </div>
+
+      <div class="col-md-6 text-end">
+
+        <a
+          href="/nuevo-cliente"
+          class="btn btn-primary px-4"
+        >
+          <i class="bi bi-plus-circle"></i>
+          Nuevo Cliente
+        </a>
+
+      </div>
+
+    </div>
+
+    <hr>
+
+          <div class="row">
+
+        <div class="col-md-4">
+
+          <div class="input-group">
+
+            <span class="input-group-text bg-white">
+              🔍
+            </span>
+
+            <input
+              type="text"
+              id="buscador"
+              class="form-control"
+              placeholder="Buscar cliente..."
+            >
+
+          </div>
+
+        </div>
+
+      </div>
+
+        
+   </div>
+</div>
+
+<!-- RESUMEN -->
+
+<div class="row g-4 mb-4">
+
+  <div class="col-md-3">
+
+    <div class="card card-custom stats-card h-100">
+
+      <div class="card-body">
+
+        <div class="d-flex justify-content-between align-items-center">
+
+          <div>
+
+            <p class="text-muted mb-1">
+              Total Clientes
+            </p>
+
+            <h2 class="fw-bold mb-0">
+              <%= clientes.length %>
+            </h2>
+
+          </div>
+
+          <div class="stats-icon bg-primary">
+            👥
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <div class="col-md-3">
+
+    <div class="card card-custom stats-card h-100">
+
+      <div class="card-body">
+
+        <div class="d-flex justify-content-between align-items-center">
+
+          <div>
+
+            <p class="text-muted mb-1">
+              Activos
+            </p>
+
+            <h2 class="fw-bold text-success mb-0">
+
+              <%= clientes.filter(
+                c =>
+                  c.estado === "ACTIVO" ||
+                  c.estado === "Activo"
+              ).length %>
+
+            </h2>
+
+          </div>
+
+          <div class="stats-icon bg-success">
+            ✅
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <div class="col-md-3">
+
+    <div class="card card-custom stats-card h-100">
+
+      <div class="card-body">
+
+        <div class="d-flex justify-content-between align-items-center">
+
+          <div>
+
+            <p class="text-muted mb-1">
+              Suspendidos
+            </p>
+
+            <h2 class="fw-bold text-danger mb-0">
+
+              <%= clientes.filter(
+                c =>
+                  c.estado === "SUSPENDIDO" ||
+                  c.estado === "Suspendido"
+              ).length %>
+
+            </h2>
+
+          </div>
+
+          <div class="stats-icon bg-danger">
+            🚫
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <div class="col-md-3">
+
+    <div class="card card-custom stats-card h-100">
+
+      <div class="card-body">
+
+        <div class="d-flex justify-content-between align-items-center">
+
+          <div>
+
+            <p class="text-muted mb-1">
+              Ingresos
+            </p>
+
+            <h2 class="fw-bold text-primary mb-0">
+              💰
+            </h2>
+
+          </div>
+
+          <div class="stats-icon bg-warning">
+            💵
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>
+
+
+<div class="card card-custom p-3">
+
+  <div class="card-body">
+
+    <div class="table-responsive">
+
+      <table
+       class="table align-middle mb-0"
+        id="tablaClientes"
+      >
+
+        <thead class="table-dark text-center">
+
+          <tr>
+            <th>ID</th>
+            <th>Contrato</th>
+            <th>Nombre</th>
+            <th>Plan</th>
+            <th>Dirección</th>
+            <th>Teléfono</th>
+            <th>WhatsApp</th>
+            <th>Estado</th>
+            <th>Saldo</th>
+            <th>Acciones</th>
+          </tr>
+
+        </thead>
+<tbody>
+
+<% clientes.forEach(cliente => { %>
+
+<tr class="text-center">
+
+  <td>
+    <span class="fw-bold text-primary">
+      #<%= cliente.id %>
+    </span>
+  </td>
+
+  <td>
+    <span
+      class="badge rounded-pill bg-secondary-subtle text-dark px-3 py-2"
+    >
+      <%= cliente.codigo_cliente %>
+    </span>
+  </td>
+
+  <td>
+    <div class="fw-bold">
+      <%= cliente.nombre %>
+    </div>
+  </td>
+
+  <td>
+
+  <span
+    class="badge rounded-pill text-bg-primary px-3 py-2"
+  >
+
+    <%= cliente.plan_nombre || "Sin plan" %>
+
+  </span>
+
+  <div class="small text-muted mt-1">
+
+    <%= cliente.velocidad || "" %>
+
+  </div>
+
+</td>
+
+  <td>
+    <small class="text-muted">
+      <%= cliente.direccion %>
+    </small>
+  </td>
+
+  <td>
+    <span
+      class="badge rounded-pill bg-light text-dark border px-3 py-2"
+    >
+      📞 <%= cliente.telefono %>
+    </span>
+  </td>
+
+  <td>
+
+    <a
+      href="https://wa.me/<%= cliente.telefono
+      .replace('+','')
+      .replace(/ /g,'')
+      .replace(/-/g,'') %>"
+      target="_blank"
+      class="btn btn-success btn-sm px-3"
+    >
+      📲 Abrir
+    </a>
+
+  </td>
+
+  <td>
+
+    <% if (
+      cliente.estado === "Activo" ||
+      cliente.estado === "ACTIVO"
+    ) { %>
+
+      <span
+        class="badge rounded-pill bg-success-subtle text-success px-3 py-2"
+      >
+        🟢 Activo
+      </span>
+
+    <% } else { %>
+
+      <span
+        class="badge rounded-pill bg-danger-subtle text-danger px-3 py-2"
+      >
+        🔴 Suspendido
+      </span>
+
+    <% } %>
+
+  </td>
+
+  <td>
+
+    <% if(cliente.saldo > 0) { %>
+
+      <span
+        class="badge rounded-pill bg-danger-subtle text-danger px-3 py-2"
+      >
+        💰 $ <%= cliente.saldo %>
+      </span>
+
+    <% } else { %>
+
+      <span
+        class="badge rounded-pill bg-success-subtle text-success px-3 py-2"
+      >
+        ✅ Al día
+      </span>
+
+    <% } %>
+
+  </td>
+
+  <td>
+
+    <div class="d-flex gap-1 justify-content-center">
+
+      <a
+        href="/editar-cliente/<%= cliente.id %>"
+        class="btn btn-warning btn-sm"
+      >
+        ✏️
+      </a>
+
+      <a
+        href="/reactivar/<%= cliente.id %>"
+        class="btn btn-success btn-sm"
+      >
+        🔄
+      </a>
+
+      <a
+        href="/eliminar-cliente/<%= cliente.id %>"
+        class="btn btn-danger btn-sm"
+        onclick="return confirm('¿Eliminar cliente?')"
+      >
+        🗑️
+      </a>
+
+    </div>
+
+  </td>
+
+</tr>
+
+<% }) %>
+
+</tbody>
+
+      </table>
+
+    </div>
+
+  </div>
+
+</div>
+
+<!-- BUSCADOR -->
+
+<script>
+
+const buscador =
+  document.getElementById("buscador")
+
+buscador.addEventListener(
+  "keyup",
+  () => {
+
+    const texto =
+      buscador.value.toLowerCase()
+
+    const filas =
+      document.querySelectorAll(
+        "#tablaClientes tbody tr"
+      )
+
+    filas.forEach(fila => {
+
+      const contenido =
+        fila.textContent.toLowerCase()
+
+      fila.style.display =
+        contenido.includes(texto)
+        ? ""
+        : "none"
+
+    })
+
+  }
+)
+
+</script>
+
+<%- include("partials/footer") %>

@@ -1,0 +1,483 @@
+<%- include("partials/header") %>
+
+<h2 class="mb-4 fw-bold">
+  📊 Dashboard DavidNet
+</h2>
+
+<div class="row g-4">
+
+  <!-- CLIENTES -->
+  <div class="col-md-3">
+    <a href="/clientes" class="text-decoration-none">
+
+      <div class="card dashboard-card shadow border-0 h-100">
+
+        <div class="card-body text-center">
+
+          <div class="fs-1 mb-2">👥</div>
+
+          <h5 class="fw-bold text-dark">
+            Clientes
+          </h5>
+
+          <h1 class="fw-bold text-primary">
+            <%= clientes ? clientes.length : 0 %>
+          </h1>
+
+        </div>
+
+      </div>
+
+    </a>
+  </div>
+
+  <!-- TICKETS -->
+  <div class="col-md-3">
+    <a href="/tickets" class="text-decoration-none">
+
+      <div class="card dashboard-card shadow border-0 h-100">
+
+        <div class="card-body text-center">
+
+          <div class="fs-1 mb-2">🛠️</div>
+
+          <h5 class="fw-bold text-dark">
+            Tickets
+          </h5>
+
+          <h1 class="fw-bold text-warning">
+            <%= tickets?.length || 0 %>
+          </h1>
+
+        </div>
+
+      </div>
+
+    </a>
+  </div>
+
+  <!-- INSTALACIONES -->
+  <div class="col-md-3">
+    <a href="/instalaciones" class="text-decoration-none">
+
+      <div class="card dashboard-card shadow border-0 h-100">
+
+        <div class="card-body text-center">
+
+          <div class="fs-1 mb-2">📥</div>
+
+          <h5 class="fw-bold text-dark">
+            Instalaciones
+          </h5>
+
+          <h1 class="fw-bold text-success">
+            <%= instalaciones?.length || 0 %>
+          </h1>
+
+        </div>
+
+      </div>
+
+    </a>
+  </div>
+
+  <!-- WIFI -->
+  <div class="col-md-3">
+    <a href="/wifi" class="text-decoration-none">
+
+      <div class="card dashboard-card shadow border-0 h-100">
+
+        <div class="card-body text-center">
+
+          <div class="fs-1 mb-2">🔐</div>
+
+          <h5 class="fw-bold text-dark">
+            Cambios WiFi
+          </h5>
+
+          <h1 class="fw-bold text-info">
+            <%= wifi?.length || 0 %>
+          </h1>
+
+        </div>
+
+      </div>
+
+    </a>
+  </div>
+
+</div>
+
+<!-- SEGUNDA FILA -->
+
+<div class="row g-4 mt-1">
+
+  <!-- PAGOS -->
+  <div class="col-md-3">
+    <a href="/pagos" class="text-decoration-none">
+
+      <div class="card dashboard-card shadow border-0 h-100">
+
+        <div class="card-body text-center">
+
+          <div class="fs-1 mb-2">💰</div>
+
+          <h5 class="fw-bold text-dark">
+            Pagos
+          </h5>
+
+          <p class="text-muted mb-0">
+            Ver pagos registrados
+          </p>
+
+        </div>
+
+      </div>
+
+    </a>
+  </div>
+
+  <!-- ACTIVOS -->
+  <div class="col-md-3">
+
+    <div class="card dashboard-card shadow border-0 h-100">
+
+      <div class="card-body text-center">
+
+        <div class="fs-1 mb-2">🟢</div>
+
+        <h5 class="fw-bold text-dark">
+          Activos
+        </h5>
+
+        <h1 class="fw-bold text-success">
+            <%= activos %>
+          </h1>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- SUSPENDIDOS -->
+  <div class="col-md-3">
+
+    <div class="card dashboard-card shadow border-0 h-100">
+
+      <div class="card-body text-center">
+
+        <div class="fs-1 mb-2">🔴</div>
+
+        <h5 class="fw-bold text-dark">
+          Suspendidos
+        </h5>
+
+        <h1 class="fw-bold text-danger">
+          <%= suspendidos || 0 %>
+        </h1>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- INGRESOS -->
+  <div class="col-md-3">
+
+    <div class="card dashboard-card shadow border-0 h-100">
+
+      <div class="card-body text-center">
+
+        <div class="fs-1 mb-2">💰</div>
+
+        <h5 class="fw-bold text-dark">
+          Ingresos
+        </h5>
+
+        <h4 class="fw-bold text-primary">
+
+         $<%= ingresos ? Number(ingresos).toLocaleString() : 0 %>
+        </h4>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>
+
+<!-- TERCERA FILA -->
+
+<div class="row g-4 mt-1">
+
+  <!-- MOROSOS -->
+  <div class="col-md-6">
+    <a href="/morosos" class="text-decoration-none">
+
+      <div class="card dashboard-card shadow border-0 h-100">
+
+        <div class="card-body text-center">
+
+          <div class="fs-1 mb-2">🚨</div>
+
+          <h5 class="fw-bold text-dark">
+            Morosos
+          </h5>
+
+          <p class="text-muted mb-0">
+            Clientes pendientes
+          </p>
+
+        </div>
+
+      </div>
+
+    </a>
+  </div>
+
+  <!-- NUEVO PAGO -->
+  <div class="col-md-6">
+    <a href="/nuevo-pago" class="text-decoration-none">
+
+      <div class="card dashboard-card shadow border-0 h-100">
+
+        <div class="card-body text-center">
+
+          <div class="fs-1 mb-2">➕</div>
+
+          <h5 class="fw-bold text-dark">
+            Nuevo Pago
+          </h5>
+
+          <p class="text-muted mb-0">
+            Registrar pago cliente
+          </p>
+
+        </div>
+
+      </div>
+
+    </a>
+  </div>
+
+</div>
+
+<!-- GRÁFICOS -->
+
+<div class="row mt-4 g-4">
+
+  <!-- CLIENTES -->
+  <div class="col-md-6">
+
+    <div class="card dashboard-card border-0 shadow">
+
+      <div class="card-body">
+
+        <h5 class="fw-bold mb-4">
+          👥 Estado Clientes
+        </h5>
+
+        <canvas id="clientesChart"></canvas>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- INGRESOS -->
+  <div class="col-md-6">
+
+    <div class="card dashboard-card border-0 shadow">
+
+      <div class="card-body">
+
+        <h5 class="fw-bold mb-4">
+          💰 Ingresos
+        </h5>
+
+        <canvas id="ingresosChart"></canvas>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>
+
+<style>
+
+.dashboard-card {
+
+  transition: 0.3s;
+  border-radius: 20px;
+  cursor: pointer;
+
+}
+
+.dashboard-card:hover {
+
+  transform: translateY(-6px);
+
+  box-shadow:
+    0 10px 25px rgba(0,0,0,0.15);
+
+}
+
+</style>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+
+// ===============================
+// VARIABLES SEGURAS
+// ===============================
+
+const activos =
+  Number("<%= activos || 0 %>")
+
+const suspendidos =
+  Number("<%= suspendidos || 0 %>")
+
+const morosos =
+  Number("<%= morosos || 0 %>")
+
+const ingresos =
+  Number("<%= ingresos || 0 %>")
+
+// ===============================
+// CLIENTES CHART
+// ===============================
+
+const clientesCanvas =
+  document.getElementById(
+    "clientesChart"
+  )
+
+if (clientesCanvas) {
+
+  new Chart(
+    clientesCanvas,
+    {
+
+      type: "doughnut",
+
+      data: {
+
+        labels: [
+          "Activos",
+          "Suspendidos",
+          "Morosos"
+        ],
+
+        datasets: [{
+
+          data: [
+            activos,
+            suspendidos,
+            morosos
+          ],
+
+          backgroundColor: [
+            "#22c55e",
+            "#ef4444",
+            "#f59e0b"
+          ],
+
+          borderWidth: 0
+
+        }]
+
+      },
+
+      options: {
+
+        responsive: true,
+
+        plugins: {
+
+          legend: {
+
+            position: "bottom"
+
+          }
+
+        }
+
+      }
+
+    }
+  )
+
+}
+
+// ===============================
+// INGRESOS CHART
+// ===============================
+
+const ingresosCanvas =
+  document.getElementById(
+    "ingresosChart"
+  )
+
+if (ingresosCanvas) {
+
+  new Chart(
+    ingresosCanvas,
+    {
+
+      type: "bar",
+
+      data: {
+
+        labels: [
+          "Ingresos"
+        ],
+
+        datasets: [{
+
+          label: "Dinero",
+
+          data: [
+            ingresos
+          ],
+
+          borderRadius: 12,
+
+          backgroundColor:
+            "#2563eb"
+
+        }]
+
+      },
+
+      options: {
+
+        responsive: true,
+
+        scales: {
+
+          y: {
+
+            beginAtZero: true
+
+          }
+
+        }
+
+      }
+
+    }
+  )
+
+}
+
+</script>
+
+
+<%- include("partials/footer") %>

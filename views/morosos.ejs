@@ -1,0 +1,81 @@
+<%- include("partials/header") %>
+
+<h2 class="mb-4">
+🚨 Clientes Morosos
+</h2>
+
+<table class="table table-bordered table-striped">
+
+  <thead class="table-dark">
+
+    <tr>
+
+      <th>ID</th>
+      <th>Nombre</th>
+      <th>Teléfono</th>
+      <th>Vencimiento</th>
+      <th>Estado</th>
+      <th>Acciones</th>
+
+    </tr>
+
+  </thead>
+
+  <tbody>
+
+    <% clientes.forEach(cliente => { %>
+
+      <tr>
+
+        <td>
+          <%= cliente.id %>
+        </td>
+
+        <td>
+          <%= cliente.nombre %>
+        </td>
+
+        <td>
+          <%= cliente.telefono %>
+        </td>
+
+        <td>
+          <%= cliente.fecha_vencimiento %>
+        </td>
+
+        <td>
+
+          <span class="badge bg-danger">
+            MOROSO
+          </span>
+
+        </td>
+
+        <td>
+
+          <a
+            href="/suspender/<%= cliente.id %>"
+            class="btn btn-danger btn-sm"
+          >
+            Suspender
+          </a>
+
+          <a
+            href="https://wa.me/57<%= cliente.telefono %>"
+            target="_blank"
+            class="btn btn-success btn-sm"
+          >
+            WhatsApp
+          </a>
+
+        </td>
+
+      </tr>
+
+    <% }) %>
+
+  </tbody>
+
+</table>
+
+<%- include("partials/footer") %>

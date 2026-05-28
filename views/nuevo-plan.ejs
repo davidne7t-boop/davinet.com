@@ -1,0 +1,107 @@
+<%- include("partials/header") %>
+
+<div class="card shadow border-0 rounded-4">
+
+  <div class="card-body p-4">
+
+    <h2 class="fw-bold mb-4">
+      ➕ Nuevo Plan
+    </h2>
+
+    <form action="/nuevo-plan" method="POST">
+
+      <!-- NOMBRE -->
+
+      <div class="mb-3">
+
+        <label class="form-label fw-bold">
+          Nombre del plan
+        </label>
+
+        <input
+          type="text"
+          name="nombre"
+          class="form-control"
+          required
+        >
+
+      </div>
+
+      <!-- VELOCIDAD -->
+
+      <div class="mb-3">
+
+        <label class="form-label fw-bold">
+          Velocidad
+        </label>
+
+        <input
+          type="text"
+          name="velocidad"
+          class="form-control"
+          placeholder="Ej: 100 Megas"
+          required
+        >
+
+      </div>
+
+      <!-- PRECIO -->
+
+      <div class="mb-3">
+
+        <label class="form-label fw-bold">
+          Precio
+        </label>
+
+        <input
+          type="number"
+          name="precio"
+          class="form-control"
+          required
+        >
+
+      </div>
+
+      <!-- DESCRIPCIÓN -->
+
+      <div class="mb-4">
+
+        <label class="form-label fw-bold">
+          Descripción
+        </label>
+
+        <textarea
+          name="descripcion"
+          class="form-control"
+          rows="4"
+        ></textarea>
+
+      </div>
+
+      <!-- BOTONES -->
+
+      <div class="d-flex gap-2">
+
+        <button
+          type="submit"
+          class="btn btn-primary"
+        >
+          💾 Guardar Plan
+        </button>
+
+        <a
+          href="/planes"
+          class="btn btn-secondary"
+        >
+          ← Volver
+        </a>
+
+      </div>
+
+    </form>
+
+  </div>
+
+</div>
+
+<%- include("partials/footer") %>

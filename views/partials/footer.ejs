@@ -1,0 +1,92 @@
+  </div>
+
+<!-- BOOTSTRAP -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<!-- CHART JS -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<!-- JQUERY -->
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+<!-- DATATABLES -->
+<link
+  rel="stylesheet"
+  href="https://cdn.datatables.net/1.13.8/css/dataTables.bootstrap5.min.css"
+/>
+
+<script src="https://cdn.datatables.net/1.13.8/js/jquery.dataTables.min.js"></script>
+
+<script src="https://cdn.datatables.net/1.13.8/js/dataTables.bootstrap5.min.js"></script>
+
+<!-- SWEET ALERT -->
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+<!-- TABLAS AUTOMÁTICAS -->
+<script>
+
+$(document).ready(function () {
+
+  $("#tablaClientes").DataTable({
+
+    language: {
+
+      search: "Buscar:",
+      lengthMenu:
+        "Mostrar _MENU_ registros",
+
+      info:
+        "Mostrando _START_ a _END_ de _TOTAL_ registros",
+
+      paginate: {
+        previous: "Anterior",
+        next: "Siguiente"
+      },
+
+      zeroRecords:
+        "No se encontraron resultados"
+
+    }
+
+  })
+
+})
+
+</script>
+<script>
+
+const toggleBtn =
+  document.getElementById(
+    "toggleSidebar"
+  )
+
+const sidebar =
+  document.getElementById(
+    "sidebar"
+  )
+
+const mainContent =
+  document.getElementById(
+    "mainContent"
+  )
+
+toggleBtn.addEventListener(
+  "click",
+  () => {
+
+    sidebar.classList.toggle(
+      "collapsed"
+    )
+
+    mainContent.classList.toggle(
+      "expanded"
+    )
+
+  }
+)
+
+</script>
+
+
+</body>
+</html>

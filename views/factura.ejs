@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+<meta charset="UTF-8">
+
+<title>
+Factura DavidNet
+</title>
+
+<style>
+
+body{
+  font-family: Arial;
+  padding: 40px;
+  color: #111;
+}
+
+.header{
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.logo{
+  font-size: 32px;
+  font-weight: bold;
+  color: #2563eb;
+}
+
+.box{
+  border: 1px solid #ddd;
+  padding: 20px;
+  border-radius: 10px;
+  margin-bottom: 20px;
+}
+
+table{
+  width: 100%;
+  border-collapse: collapse;
+}
+
+table th,
+table td{
+  border: 1px solid #ddd;
+  padding: 12px;
+}
+
+table th{
+  background: #2563eb;
+  color: white;
+}
+
+.total{
+  text-align: right;
+  margin-top: 20px;
+  font-size: 22px;
+  font-weight: bold;
+}
+
+.footer{
+  margin-top: 40px;
+  text-align: center;
+  font-size: 14px;
+  color: #666;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="header">
+
+  <div class="logo">
+    📡 DavidNet ISP
+  </div>
+
+  <p>
+    Factura de Servicio
+  </p>
+
+</div>
+
+<div class="box">
+
+  <h3>
+    Cliente
+  </h3>
+
+  <p>
+    <strong>Nombre:</strong>
+    <%= cliente.nombre %>
+  </p>
+
+  <p>
+    <strong>Teléfono:</strong>
+    <%= cliente.telefono %>
+  </p>
+
+  <p>
+    <strong>Dirección:</strong>
+    <%= cliente.direccion %>
+  </p>
+
+</div>
+
+<table>
+
+  <thead>
+
+    <tr>
+      <th>Servicio</th>
+      <th>Plan</th>
+      <th>Precio</th>
+    </tr>
+
+  </thead>
+
+  <tbody>
+
+    <tr>
+
+      <td>
+        Internet Fibra Óptica
+      </td>
+
+      <td>
+        <%= cliente.plan_nombre %>
+      </td>
+
+      <td>
+        $ <%= Number(cliente.precio).toLocaleString() %>
+      </td>
+
+    </tr>
+
+  </tbody>
+
+</table>
+
+<div class="total">
+
+  Total:
+  $ <%= Number(cliente.precio).toLocaleString() %>
+
+</div>
+
+<div class="footer">
+
+  💙 Gracias por confiar en DavidNet
+
+</div>
+
+</body>
+</html>

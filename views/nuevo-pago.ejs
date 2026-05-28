@@ -1,0 +1,86 @@
+<%- include("partials/header") %>
+
+<h2 class="mb-4">
+💰 Registrar Pago
+</h2>
+
+<form
+ action="/nuevo-pago"
+ method="POST"
+>
+
+<div class="mb-3">
+
+<label class="form-label">
+Cliente
+</label>
+
+<select
+ name="cliente_id"
+ class="form-control"
+ required
+>
+
+<option value="">
+Seleccione cliente
+</option>
+
+<% clientes.forEach(cliente => { %>
+
+<option value="<%= cliente.id %>">
+
+<%= cliente.nombre %> -
+<%= cliente.telefono %>
+
+</option>
+
+<% }) %>
+
+</select>
+
+</div>
+
+<div class="mb-3">
+
+<label class="form-label">
+Monto
+</label>
+
+<input
+ type="number"
+ name="monto"
+ class="form-control"
+ required
+>
+
+</div>
+
+<div class="mb-3">
+
+<label class="form-label">
+Método de pago
+</label>
+
+<select
+ name="metodo_pago"
+ class="form-control"
+>
+
+<option>Nequi</option>
+<option>Efectivo</option>
+<option>Transferencia</option>
+
+</select>
+
+</div>
+
+<button
+ class="btn btn-success"
+ type="submit"
+>
+Guardar Pago
+</button>
+
+</form>
+
+<%- include("partials/footer") %>

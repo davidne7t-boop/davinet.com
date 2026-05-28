@@ -1,0 +1,170 @@
+<%- include("partials/header") %>
+
+<div class="card shadow border-0">
+
+  <div class="card-body">
+
+    <h2 class="mb-4">
+      ✏️ Editar Cliente
+    </h2>
+
+    <form
+      action="/editar-cliente/<%= cliente.id %>"
+      method="POST"
+    >
+
+      <div class="row">
+
+        <div class="col-md-6 mb-3">
+
+          <label>
+            Nombre
+          </label>
+
+          <input
+            type="text"
+            name="nombre"
+            class="form-control"
+            value="<%= cliente.nombre %>"
+          >
+
+        </div>
+
+        <div class="col-md-6 mb-3">
+
+          <label>
+            Cédula
+          </label>
+
+          <input
+            type="text"
+            name="cedula"
+            class="form-control"
+            value="<%= cliente.cedula %>"
+          >
+
+        </div>
+
+      </div>
+
+      <div class="row">
+
+        <div class="col-md-6 mb-3">
+
+          <label>
+            Código Cliente
+          </label>
+
+          <input
+            type="text"
+            name="codigo_cliente"
+            class="form-control"
+            value="<%= cliente.codigo_cliente %>"
+          >
+
+        </div>
+
+        <div class="col-md-6 mb-3">
+
+          <label>
+            Teléfono
+          </label>
+
+          <input
+            type="text"
+            name="telefono"
+            class="form-control"
+            value="<%= cliente.telefono %>"
+          >
+
+        </div>
+
+      </div>
+
+      <div class="row">
+
+        <div class="col-md-6 mb-3">
+
+          <label>
+            Dirección
+          </label>
+
+          <input
+            type="text"
+            name="direccion"
+            class="form-control"
+            value="<%= cliente.direccion %>"
+          >
+
+        </div>
+
+        <div class="col-md-6 mb-3">
+
+          <label>
+            Plan
+          </label>
+
+          <select
+            name="plan_id"
+            class="form-select"
+            required
+          >
+
+            <% planes.forEach(plan => { %>
+
+              <option
+                value="<%= plan.id %>"
+
+                <%= cliente.plan_id == plan.id
+                ? "selected"
+                : "" %>
+              >
+
+                <%= plan.nombre %>
+                -
+                <%= plan.velocidad %>
+                -
+                $<%= plan.precio %>
+
+              </option>
+
+            <% }) %>
+
+          </select>
+
+        </div>
+
+      </div>
+
+      <div class="row">
+
+        <div class="col-md-6 mb-3">
+
+          <label>
+            Saldo
+          </label>
+
+          <input
+            type="number"
+            name="saldo"
+            class="form-control"
+            value="<%= cliente.saldo %>"
+          >
+
+        </div>
+
+      </div>
+
+      <button
+        class="btn btn-primary"
+      >
+        💾 Guardar Cambios
+      </button>
+
+    </form>
+
+  </div>
+
+</div>
+
+<%- include("partials/footer") %>

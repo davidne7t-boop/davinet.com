@@ -1,0 +1,80 @@
+<%- include("partials/header") %>
+
+<h2 class="mb-4">
+💰 Pagos
+</h2>
+
+<a
+ href="/nuevo-pago"
+ class="btn btn-primary mb-3"
+>
+➕ Registrar Pago
+</a>
+
+<table class="table table-bordered table-striped">
+
+  <thead class="table-dark">
+
+    <tr>
+      <th>ID</th>
+      <th>Cliente</th>
+      <th>Teléfono</th>
+      <th>Monto</th>
+      <th>Método</th>
+      <th>Fecha</th>
+      <th>Factura</th>
+    </tr>
+
+  </thead>
+
+  <tbody>
+
+    <% pagos.forEach(pago => { %>
+
+      <tr>
+
+        <td>
+          <%= pago.id %>
+        </td>
+
+        <td>
+          <%= pago.nombre %>
+        </td>
+
+        <td>
+          <%= pago.telefono %>
+        </td>
+
+        <td>
+          $<%= pago.monto %>
+        </td>
+
+        <td>
+          <%= pago.metodo_pago %>
+        </td>
+
+        <td>
+          <%= pago.fecha_pago %>
+        </td>
+
+        <td>
+
+  <a
+    href="/factura/<%= pago.id %>"
+    class="btn btn-danger btn-sm"
+    target="_blank"
+  >
+    📄 PDF
+  </a>
+
+</td>
+
+      </tr>
+
+    <% }) %>
+
+  </tbody>
+
+</table>
+
+<%- include("partials/footer") %>
